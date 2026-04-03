@@ -7,7 +7,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Building2, Mail, Phone, MoreVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface Lead {
+export interface Lead {
     id: string;
     name: string;
     company?: string | null;

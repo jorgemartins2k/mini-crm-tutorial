@@ -20,7 +20,7 @@ import {
     sortableKeyboardCoordinates,
     verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import { LeadCard } from './LeadCard';
+import { LeadCard, Lead } from './LeadCard';
 import { updateLeadStatus } from '@/lib/actions/leads';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -33,8 +33,8 @@ const COLUMNS = [
     { id: 'fechado', label: 'Fechado', color: 'bg-green-50/50', border: 'border-green-100' },
 ];
 
-export function KanbanBoard({ initialLeads }: { initialLeads: any[] }) {
-    const [leads, setLeads] = useState(initialLeads);
+export function KanbanBoard({ initialLeads }: { initialLeads: Lead[] }) {
+    const [leads, setLeads] = useState<Lead[]>(initialLeads);
     const [activeId, setActiveId] = useState<string | null>(null);
 
     const sensors = useSensors(
@@ -54,7 +54,7 @@ export function KanbanBoard({ initialLeads }: { initialLeads: any[] }) {
         const { active, over } = event;
         if (!over) return;
 
-        const activeLead = leads.find(l => l.id === active.id);
+        const activeLead = leads.find((l: Lead) => l.id === active.id);
         if (!activeLead) return;
 
         const overId = over.id as string;
@@ -62,7 +62,7 @@ export function KanbanBoard({ initialLeads }: { initialLeads: any[] }) {
         // If dropping over a column container
         if (COLUMNS.map(c => c.id).includes(overId)) {
             if (activeLead.status !== overId) {
-                setLeads(prev => prev.map(l =>
+                setLeads((prev: Lead[]) => prev.map((l: Lead) =>
                     l.id === active.id ? { ...l, status: overId } : l
                 ));
             }
@@ -98,8 +98,8 @@ export function KanbanBoard({ initialLeads }: { initialLeads: any[] }) {
         >
             <div className="flex gap-4 h-[calc(100vh-12rem)] min-w-full pb-4">
                 {COLUMNS.map((column) => {
-                    const columnLeads = leads.filter(l => l.status === column.id);
-                    const totalValue = columnLeads.reduce((sum, l) => sum + Number(l.estimatedValue || 0), 0);
+                    const columnLeads = leads.filter((l: Lead) => l.status === column.id);
+                    const totalValue = columnLeads.reduce((sum: number, l: Lead) => sum + Number(l.estimatedValue || 0), 0);
 
                     return (
                         <div key={column.id} className="flex-shrink-0 w-80 flex flex-col">

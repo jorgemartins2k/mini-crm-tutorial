@@ -19,10 +19,10 @@ export async function getUserId() {
 
 export async function createLead(data: {
     name: string;
-    email?: string;
-    phone?: string;
-    company?: string;
-    estimatedValue?: number;
+    email?: string | null;
+    phone?: string | null;
+    company?: string | null;
+    estimatedValue?: number | null;
 }) {
     const userId = await getUserId();
     if (!userId) throw new Error('Não autorizado');
