@@ -7,11 +7,13 @@ const isPublicRoute = createRouteMatcher([
     '/api/webhooks(.*)'
 ]);
 
-export default clerkMiddleware(async (auth, req) => {
+const proxy = clerkMiddleware(async (auth, req) => {
     if (!isPublicRoute(req)) {
         await auth.protect();
     }
 });
+
+export default proxy;
 
 export const config = {
     matcher: [
