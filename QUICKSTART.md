@@ -39,7 +39,7 @@ DATABASE_URL=file:./sqlite.db
 3. **Login**: Usar Google/GitHub via Clerk
 4. **Verificar**: Deve ir direto para `/dashboard`
 
-> ⚠️ **Importante**: O Clerk usa CAPTCHA, então testes automatizados de login não funcionam. Consulte [`TESTING.md`](file:///Users/andrealencar/GoogleAntigravity/AulaCriarAppCrm/TESTING.md) para guia completo.
+> ⚠️ **Importante**: O Clerk usa CAPTCHA, então testes automatizados de login não funcionam. Consulte [`TESTING.md`](./TESTING.md) para guia completo.
 
 ## 🔧 Configuração do Clerk
 
@@ -79,7 +79,7 @@ Acesse: https://dashboard.clerk.com
 │   └── layout/Header.tsx            # Header sem OrganizationSwitcher
 ├── lib/
 │   └── db/schema.ts                 # Schema single-user
-├── middleware.ts                     # Proteção de rotas
+├── proxy.ts                     # Proteção de rotas (Next.js 16)
 ├── .env                             # Variáveis de ambiente
 ├── PRD.md                           # Requisitos do produto
 ├── SPECS.md                         # Especificações técnicas
@@ -88,11 +88,9 @@ Acesse: https://dashboard.clerk.com
 
 ## 📚 Documentos de Referência
 
-- **[PRD.md](file:///Users/andrealencar/GoogleAntigravity/AulaCriarAppCrm/PRD.md)**: Requisitos do produto
-- **[SPECS.md](file:///Users/andrealencar/GoogleAntigravity/AulaCriarAppCrm/SPECS.md)**: Especificações técnicas
-- **[TESTING.md](file:///Users/andrealencar/GoogleAntigravity/AulaCriarAppCrm/TESTING.md)**: Guia de testes
-- **[task.md](file:///Users/andrealencar/.gemini/antigravity/brain/e8b97cd9-5424-4208-850d-d3821f3dde54/task.md)**: Checklist de tarefas
-- **[walkthrough.md](file:///Users/andrealencar/.gemini/antigravity/brain/e8b97cd9-5424-4208-850d-d3821f3dde54/walkthrough.md)**: Documentação de mudanças
+- **[PRD.md](./PRD.md)**: Requisitos do produto
+- **[SPECS.md](./SPECS.md)**: Especificações técnicas
+- **[TESTING.md](./TESTING.md)**: Guia de testes
 
 ## ✅ Status Atual
 

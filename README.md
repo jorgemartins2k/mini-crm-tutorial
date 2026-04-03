@@ -13,7 +13,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/andrealencar/mini-crm-tutorial.git
+git clone https://github.com/jorgemartins2k/mini-crm-tutorial.git
 cd mini-crm-tutorial
 ```
 
