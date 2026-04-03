@@ -9,7 +9,7 @@ import { dark } from '@clerk/themes';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
 
-const clerkKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+const clerkKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "pk_test_ZXhwZXJpLW1lbnRhbC1idWlsZC0xMi5jbGVyay5hY2NvdW50cy5kZXYk";
 
 export const metadata: Metadata = {
   title: 'Mini CRM',

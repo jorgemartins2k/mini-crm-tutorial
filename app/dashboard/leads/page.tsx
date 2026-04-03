@@ -5,6 +5,8 @@ import { eq, and, isNull } from "drizzle-orm";
 import { KanbanBoard } from "@/components/leads/KanbanBoard";
 import { LeadForm } from "@/components/leads/LeadForm";
 
+export const dynamic = 'force-dynamic';
+
 export default async function LeadsPage() {
     const { userId: clerkUserId } = await auth();
     if (!clerkUserId) return null;

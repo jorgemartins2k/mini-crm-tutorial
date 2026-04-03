@@ -14,7 +14,9 @@ export interface Lead {
     email?: string | null;
     phone?: string | null;
     estimatedValue?: number | null;
-    status: string;
+    status: string | null; // Changed to allow null
+    createdAt: Date;
+    updatedAt: Date;
 }
 
 export function LeadCard({ lead }: { lead: Lead }) {
