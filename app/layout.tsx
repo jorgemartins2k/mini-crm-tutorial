@@ -9,6 +9,8 @@ import { dark } from '@clerk/themes';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
 
+const clerkKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
 export const metadata: Metadata = {
   title: 'Mini CRM',
   description: 'O CRM Pessoal para Vendedores de Alta Performance.',
@@ -21,6 +23,7 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider
+      publishableKey={clerkKey}
       appearance={{
         baseTheme: dark,
         variables: { colorPrimary: '#3b82f6' }
