@@ -19,9 +19,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                             <LayoutDashboard className="mr-3 h-5 w-5" /> Dashboard
                         </Button>
                     </Link>
-                    <Link href="#">
+                    <Link href="/dashboard/leads">
                         <Button variant="ghost" className="w-full justify-start font-medium text-muted-foreground hover:text-foreground">
-                            <Users className="mr-3 h-5 w-5" /> Leads <span className="ml-auto text-xs bg-blue-500/20 text-blue-500 px-2 py-0.5 rounded-full">Em breve</span>
+                            <Users className="mr-3 h-5 w-5" /> Leads
                         </Button>
                     </Link>
                     <div className="mt-auto">
